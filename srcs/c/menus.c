@@ -28,8 +28,6 @@ extern void CheckMemManual(void)      __asm("CheckMemManual");
 extern void CheckMemEdit(void)        __asm("CheckMemEdit");
 extern void AutoConfig(void)          __asm("AutoConfig");
 
-extern void IRQCIAIRQTest(void)       __asm("IRQCIAIRQTest");
-extern void IRQCIACIATest(void)       __asm("IRQCIACIATest");
 extern void IRQCIATest(void)          __asm("IRQCIATest");
 extern void IRQTestC(void)            __asm("IRQTestC");
 
@@ -53,7 +51,6 @@ extern void RTCTestC(void)            __asm("RTCTestC");
 extern void TF1260(void)              __asm("TF1260");
 extern void kickCheck(void)           __asm("kickCheck");
 
-extern void DiskdriveTest(void)       __asm("DiskdriveTest");
 extern void GayleTest(void)           __asm("GayleTest");
 extern void GayleExp(void)            __asm("GayleExp");
 extern void floppyTestC(void);
@@ -156,19 +153,17 @@ static uint8_t memtestMenuKey[] = { '1','2','3','4','5','6','7','8','9','0',0 };
 // IRQ/CIA Test Menu  (MenuNumber 4)
 // ---------------------------------------------------------------------------
 static const char irqCIAText[]     = "\x02IRQ & CIA Tests\n\n";
-static const char irqCIAMenu1[]    = "1 - Test IRQs (OLD! SOON REMOVED)";
-static const char irqCIAMenu2[]    = "2 - Test CIAs (OLD! SOON REMOVED)";
-static const char irqCIAMenu3[]    = "3 - New Test CIAs";
-static const char irqCIAMenu4[]    = "4 - New Test IRQ";
-static const char irqCIAMenu5[]    = "9 - Mainmenu";
+static const char irqCIAMenu1[]    = "1 - Test IRQs";
+static const char irqCIAMenu2[]    = "2 - Test CIAs";
+static const char irqCIAMenu3[]    = "9 - Mainmenu";
 
 static const char *irqCIAMenuItems[] = {
-    irqCIAText, irqCIAMenu1, irqCIAMenu2, irqCIAMenu3, irqCIAMenu4, irqCIAMenu5, NULL
+    irqCIAText, irqCIAMenu1, irqCIAMenu2, irqCIAMenu3, NULL
 };
 static MenuHandler irqCIAMenuCode[] = {
-    IRQCIAIRQTest, IRQCIACIATest, IRQCIATest, IRQTestC, mainMenu
+    IRQTestC, IRQCIATest, mainMenu
 };
-static uint8_t irqCIAMenuKey[] = { '1','2','3','4','9',0 };
+static uint8_t irqCIAMenuKey[] = { '1','2','9',0 };
 
 // ---------------------------------------------------------------------------
 // Graphics Test Menu  (MenuNumber 5)
@@ -270,22 +265,21 @@ static uint8_t otherMenuKey[] = { '1','2','3','4','5','6','7','8','k','9',0 };
 // Disk Test Menu  (MenuNumber 8)
 // ---------------------------------------------------------------------------
 static const char diskText[]   = "\002Disktests\n\n";
-static const char diskMenu1[]  = "1 - Diskdrivetest (old experimental)";
+static const char diskMenu1[]  = "1 - Floppytest";
 static const char diskMenu2[]  = "2 - Gayletest (A600/1200 etc IDE)";
 static const char diskMenu3[]  = "3 - Gary-IDE test (A4000)";
-static const char diskMenu4[]  = "4 - Floppytest (New Experimental)";
-static const char diskMenu5[]  = "5 - Harddisktest (New Experimental)";
-static const char diskMenu6[]  = "6 - CD32 CD-test (Akiko)";
-static const char diskMenu7[]  = "9 - Mainmenu";
+static const char diskMenu4[]  = "4 - Harddisktest (New Experimental)";
+static const char diskMenu5[]  = "5 - CD32 CD-test (Akiko)";
+static const char diskMenu6[]  = "9 - Mainmenu";
 
 static const char *diskMenuItems[] = {
     diskText, diskMenu1, diskMenu2, diskMenu3, diskMenu4, diskMenu5, diskMenu6,
-    diskMenu7, NULL
+    NULL
 };
 static MenuHandler diskMenuCode[] = {
-    DiskdriveTest, GayleTest, GayleExp, floppyTestC, HDDTestC, CD32TestC, mainMenu
+    floppyTestC, GayleTest, GayleExp, HDDTestC, CD32TestC, mainMenu
 };
-static uint8_t diskMenuKey[] = { '1','2','3','4','5','6','9',0 };
+static uint8_t diskMenuKey[] = { '1','2','3','4','5','9',0 };
 
 // ---------------------------------------------------------------------------
 // Top-level tables indexed by MenuNumber

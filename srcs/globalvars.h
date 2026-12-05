@@ -136,7 +136,6 @@ typedef struct GlobalVars
 	uint32_t	FastmemBlock;			// Number of fastmem block found
 	uint32_t	HexBinBin;
 	uint32_t	DecBinBin;
-	uint32_t	CIACtrl;
 	uint32_t	Ticks;				// Number of ticks in CIA test
 	uint32_t	Passno;			// Number of passes
 	uint32_t	PortJoy0;			// Detected directions of Joystick 0
@@ -151,7 +150,6 @@ typedef struct GlobalVars
 
 	uint16_t	CheckMemCancel;		// if not 0 we had to cancel test
 	uint16_t	MemDetected;			// If mem was detected
-	uint16_t	IRQLev7;			// If 0 not lev 7
 	uint16_t	IRQLevDone;
 	uint16_t	TickFrame;			// How many frames reached when CIA test was done
 
@@ -192,7 +190,6 @@ typedef struct GlobalVars
 	uint16_t	P1Fire;
 	uint16_t	P0FireOLD;
 	uint16_t	P1FireOLD;
-	uint16_t	DriveNo;			// Drivenumber to test
 	uint16_t	DriveOK;			// Status of drive, 0=not ok, 1=OK
 	uint16_t	RTC1secframe;			// Number of frames in 1 sec
 	uint16_t	RTC10secframe;		// Number of frames in 10 sec
@@ -202,8 +199,6 @@ typedef struct GlobalVars
 	uint16_t	BackupAutoConffZ3;
 	uint16_t	AutoConfWByte;		// "Byte" to write to autoconfigboards (word for Z3)
 
-	uint32_t	DriveTestVar[4];
-	uint32_t	sectorbuff[4];		// Small part of MFM decoded sectordata
 	uint32_t	AutoConfList[14*33];		// Store data for 33 boards
 
 	uint16_t	AudSimpVar;			// Those must all be in one block!!
@@ -326,8 +321,6 @@ typedef struct GlobalVars
 	uint8_t	CPUCache;
 	uint8_t	oldbfe001;			// Contains old value of bfe001
 	uint8_t	oldbfd100;
-	uint8_t	SideNo;			// Side of disk 0=Upper
-	uint8_t	DriveMotor;			// Floppymotor. 0=off
 	uint8_t	TrackNo;			// Current tracknumber
 	uint8_t	WantedTrackNo;		// Wanted tracknumber
 	uint8_t	sector;			// Current sector
@@ -344,13 +337,7 @@ typedef struct GlobalVars
 	uint8_t	AutoConfExit;			// If anything then 0, force exit of loop
 	uint8_t	AutoConfIllegal;		// if not 0, autoconfig was illegal force shutdown of card
 	uint8_t	AutoConfZorro;		// 0 = Z2, 1=Z3
-	uint8_t	IRQ1OK;			// If set to 1 IRQ is tested ok
-	uint8_t	IRQ2OK;
-	uint8_t	IRQ3OK;
-	uint8_t	IRQ4OK;
-	uint8_t	IRQ5OK;
-	uint8_t	IRQ6OK;
-	uint8_t	IRQ7OK;
+	uint8_t	IRQ3OK;			// If set to 1 IRQ is tested ok
 	uint8_t	IRQ1;				// If set to 1 IRQ is triggered
 	uint8_t	IRQ2;
 	uint8_t	IRQ3;

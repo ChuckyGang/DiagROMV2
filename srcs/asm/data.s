@@ -145,8 +145,6 @@ ExtSizeTxtPointer::
 ExtSizePointer::
 	dc.l	$1000000,$2000000,$4000000,$8000000,$10000000,$20000000,$40000000,$80000000
 
-AgnusID::
-	dc.b 0,$10,$20,$30,$22,$31,$22,$32,$23,$33,255
 
 	EVEN
 
@@ -188,39 +186,6 @@ AudioSimpleWaveMenu7::
 AudioSimpleWaveMenu8::
        dc.b	"9 - AudioMenu",0
 
-DriveTestMenu::
-	dc.l	DriveTestMenuItems,0
-	dc.l	0
-DriveTestMenuItems::
-	dc.l	DriveTestMenu0,DriveTestMenu1,DriveTestMenu2,DriveTestMenu3,DriveTestMenu4,DriveTestMenu5,DriveTestMenu6,DriveTestMenu7,DriveTestMenu8,DriveTestMenu9,DriveTestMenu10,DriveTestMenu11,DriveTestMenu12,0
-DriveTestMenuKey::
-	dc.b	"1","2","3","4","5","6","7","8","9","s","0",$1b,0
-DriveTestMenu0::
-	dc.b	2,"Diskdrivetesting Menu (EXPERIMENTAL Works on SOME machines)",0
-DriveTestMenu1::
-	dc.b	"1 - Select disk: ",0
-DriveTestMenu2::
-	dc.b	"2 - Motor",0
-DriveTestMenu3::
-	dc.b	"3 - Change side",0
-DriveTestMenu4::
-	dc.b	"4 - Step out",0
-DriveTestMenu5::
-	dc.b	"5 - Step in",0
-DriveTestMenu6::
-	dc.b	"6 - Step out 10 tracks",0
-DriveTestMenu7::
-	dc.b	"7 - Step in 10 tracks",0
-DriveTestMenu8::
-	dc.b	"8 - Read track to buffer",0
-DriveTestMenu9::
-	dc.b	"9 - Write track from buffer **DANGEROUS EXPERIMENTAL**",0
-DriveTestMenu10::
-	dc.b	"S - Show first read sector (random) in buffermem",0
-DriveTestMenu11::
-	dc.b	"0 - Automatic test of selected disk",0
-DriveTestMenu12::
-	dc.b	"Esc - Exit from menu",0
 
 ;-----------------------------------------------------------------------------------------------------------------------------------------------------------
 ;
@@ -238,17 +203,7 @@ BuiltdateTxt::
 	incbin	"builddate.i"
 	dc.b $a,$d,0
 
-BuildTxt::
-	dc.b	"  Builddate: ",0
 
-Ansi::
-	dc.b	27,"[",0
-AnsiNull::
-	dc.b	27,"[0m",27,"[40m",27,"[37m",0
-ClearScrn::
-	dc.b	27,"[2J",0
-Black::
-	dc.b	27,"[30m",0
 
 		cnop 0,16
 
@@ -343,12 +298,6 @@ AutoConfZ3CardTxt::
 	dc.b	$a,"    Zorro III Card detected and assigned to: ",0
 AutoConfEnableTxt::
 	dc.b	$a,"Assign board? Y)es (LMB) N)o (RMB) (If possible) or ESC)Exit",$a,0
-AutoConfAssignZ2Ram::
-	dc.b	$a,"Assigning RAM from $",0
-AutoConfAssignZ2IO::
-	dc.b	$a,"Assigning I/O from $",0
-AutoConfAssignTo::
-	dc.b	" to $",0
 AutoConfToomuchTxt::
 	dc.b	$a,"  ** ERRROR, looping autoconfig detected. (BUG!) exiting",$a,$a,0
 II::
@@ -398,38 +347,18 @@ S1GB::
 	dc.b	"1GB",0
 SRes::
 	dc.b	"RESERVED",0
-DF0::
-	dc.b	"DF0:",0
-DF1::
-	dc.b	"DF1:",0
-DF2::
-	dc.b	"DF2:",0
-DF3::
-	dc.b	"DF3:",0
 Track::
 	dc.b	"Track: ",0
 Side::
 	dc.b	"Side: ",0
 Motor::
 	dc.b	"Motor: ",0
-WProtect::
-	dc.b	"WProtection: ",0
-DiskIN::
-	dc.b	"Disk: ",0
 RDY::
 	dc.b	"Ready: ",0
-TRACK0::
-	dc.b	"Track0: ",0
-BFE001Txt::
-	dc.b	"$bfe001: ",0
-BFD100Txt::
-	dc.b	"$bfd100: ",0
 UPPER::
 	dc.b	"Upper",0
 LOWER::
 	dc.b	"Lower",0
-SectorErrorTxt::
-	dc.b	2,"Error finding sector possibly readerror",$a,$a,0
 ColonTxt::
 	dc.b	" : ",0
 GayleCheckMirrorTxt::
@@ -894,8 +823,6 @@ Hexnumbers::
 	dc.b "FE",0,0
 	dc.b "FF",0,0
 
-RomCheckTxt::
-	dc.b	$a,$a,"Doing ROM Checksumtest: (64K blocks, Green OK, Red Failed)",$a,0
 SpaceTxt::
 	dc.b	" ",0
 UnmappedByteTxt::
@@ -928,52 +855,24 @@ UnImplInstrTxt::
 	dc.b	2,"Unimplemented instruction Detected",0
 TrapTxt::
 	dc.b	2,"TRAP Detected",0
-CrashTxt::
-	dc.b	2,"DiagROM CRASHED - Software/Hardware failure - Unexpected event",0
-DebugTxt::
-	dc.b	"Debugdata (Dump of CPU Registers D0-D7/A0-A7):",0
 AnyKeyMouseTxt::
 	dc.b	2,"Press any key/mouse to continue",0
-SPACE::
-	dc.b	" ",0
-DebugIRQ::
-	dc.b	"IRQ Level ",0
-DebugIRQPoint::
-	dc.b	" Points to: ",0
-DebugContent::
-	dc.b	" Content: ",0
-DebugSR::
-	dc.b	"SR: ",0
-DebugADR::
-	dc.b	" ADR: ",0
-DebugPWR::
-	dc.b	$a,"Poweronflags: ",0
 DebugROM::
 	dc.b	"Is $1114 readable at addr $0 (ROM still at $0): ",0
 DebugROM2::	
 	dc.b	"Is $4143 readable at addr $a80004 (DeMoN ROM addr): ",0
 DebugROM3::
 	dc.b	$a,"Is $1111 readable at addr $f00000 (expansion ROM addr): ",0
-StackTxt::
-	dc.b	$a,"  Stack:  ",0
 YES::
 _YES::
 	dc.b	"YES",0
 NO::
 _NO::
 	dc.b	"NO ",0
-CPUTxt::
-	dc.b	$a,"CPU: ",0
-FPUTxt::
-	dc.b	" FPU: ",0
-MMUTxt::
-	dc.b	" MMU: ",0
 REVTxt::
 	dc.b	" Rev: ",0
 NOTCHECKED::
 	dc.b	"NOT CHECKED",0
-Divider2Txt::
-	dc.b	$a,$d
 DividerTxt::
 	dc.b	"--------------------------------------------------------------------------------",0
 EmptyRowTxt::
@@ -982,10 +881,6 @@ ON::
 	dc.b	"ON ",0
 OFF::
 	dc.b	"OFF",0
-DELLINE::
-	dc.b	27,"[1M",0
-space8::
-	dc.b	"        ",0
 _UnderDevTxt::
 UnderDevTxt::
 	dc.b	2,"This function is under development, output can be weird, strange and false",$a,$d,$a,$d,0
@@ -995,29 +890,8 @@ GFXtestRasterTxt::
 	dc.b	2,"CPU Busywaiting for raster, flicker is normal.",$a,0
 GFXtestRasterTxt2::
 	dc.b	2,"As testing keys/serial etc takes too much time.",0
-LoopSerTest::
-       dc.b	$a,$d,"Testing if serial loopbackadapter is installed: ",0
 DDETECTED::
        dc.b	" DETECTED",$a,$d,0
-NoLoopback::
-       dc.b	" NOT DETECTED",$a,$d,0
-DetectRasterTxt::
-       dc.b	"Detecting if we have a working raster: ",0
-AgnusesTxt::
-	dc.b	"8367/8371 PAL ",0
-	dc.b	"8361/8370 NTSC",0
-	dc.b	"8372 R4 PAL   ",0
-	dc.b	"8372 R4 NTSC  ",0
-	dc.b	"8372 R5 PAL   ",0
-	dc.b	"8372 R5 NTSC  ",0
-	dc.b	"8374 R2 PAL   ",0
-	dc.b	"8374 R2 NTSC  ",0
-	dc.b	"8374 R3 PAL   ",0
-	dc.b	"8374 R3 NTSC  ",0
-AgnusUnknTxt:
-	dc.b	"UNKNOWN",0
-DetectAgnusTxt::
-	dc.b	"Detecting agnuschip: ",0
 DETECTED::
 _DETECTED::
        dc.b	27,"[32mDETECTED",27,"[0m",0
@@ -1027,35 +901,11 @@ _SFAILED::
 NewLineTxt::
 _NewLineTxt::
        dc.b	$a,$d,0
-DetChipTxt::
-       dc.b	"Detected Chipmem: ",0
 SystemHaltedTxt::
 	dc.b	$a,$d,$a,$d,27,"[31m --  ERROR  --  NO MEMORY FOUND SYSTEM HALTED - CANNOT CONTINUE!",0
 KB::
 _KB::
        dc.b	"kB",0
-DetMBFastTxt::
-       dc.b	"Detected Motherboard Fastmem (not reliable result): ",0
-ChipSetupInit::
-       dc.b	" - Doing Initstuff",$a,$d,0
-ChipSetup1::
-       dc.b	" - Setting up Chipmemdata",$a,$d,0
-ChipSetup2::
-       dc.b	"   - Copy Menu Copperlist from ROM to memory at: ",0
-ChipSetup3::
-       dc.b	"   - Copy ECS TestCopperlist from ROM to memory at: ",0
-ChipSetup4::
-       dc.b	"   - Copy ECS testCopperlist2 from ROM to memory at: ",0
-ChipSetup5::
-       dc.b	"   - Fixing Bitplane Pointers etc in Menu Copperlist",$a,$d,0
-ChipSetup6::
-       dc.b	"   - Copy Audio Data from ROM to memory at: ",0
-ChipSetup8::
-	dc.b	"   - Copy Protracker replayroutine from ROM to memory at: ",0
-ChipSetup7::
-       dc.b	"   - Do final Bitplanedata in Menu Copperlist",$a,$d,0
-ChipSetupDone::
-       dc.b	" - Initstuff done!",$a,$d,$a,$d,0
 InitCOP1LCH::
 	dc.b	"    Set Start of copper (COP1LCH $dff080): ",0
 InitCOPJMP1::
@@ -1064,20 +914,8 @@ InitDMACON::
 	dc.b	"    Set all DMA enablebits (DMACON $dff096) to Enabled: ",0
 InitBEAMCON0::
 	dc.b	"    Set Beam Conter control register to 32 (PAL) (BEAMCON0 $dff1dc): ",0
-InitPOTGO::
-	dc.b	"    Set POTGO to all OUTPUT ($FF00) (POTGO $dff034): ",0
 InitDONEtxt::
 	dc.b	"Done",$a,$d,0
-Bpl1attxt::
-	dc.b	"   - Bitplane 1 at: $",0
-Bpl2attxt::
-	dc.b	"   - Bitplane 2 at: $",0
-Bpl3attxt::
-	dc.b	"   - Bitplane 3 at: $",0
-WorkAreasTxt::
-	dc.b	$a,"Extra workareas Chipmem: ",0
-WorkAreasTxt2::
-	dc.b	"  Fastmem: ",0	
 MinusTxt::
 _MinusTxt::
 	dc.b	" - ",0
@@ -1089,112 +927,16 @@ _InitTxt::
 	incbin	"builddate.i"
 	dc.b	$a,$d,$a,$d,0
 
-NoDrawTxt::
-       dc.b	"We are in a nonchip/nodraw mode. Serialoutput is all we got.",$a,$d
-	dc.b	"colourflash on screen is actually chars that should be printed on screen.",$a,$d
-	dc.b	"Just to tell user something happens",$a,$d,$a,$d,0
 
-FastDetectTxt::
-	dc.b	$a,$a,"Checking for fastmem",$a
-	dc.b	"Pressing left mousebutton will cancel detection (if hanged)",$a,$a,0
-A24BitTxt::
-	dc.b	"Checking if a 24 Bit address cpu is used: ",0
-A3k4kMemTxt::
-	dc.b	" - Checking for A3000/A4000 Motherboardmemory",$a,0
-CpuMemTxt::
-	dc.b	" - Checking for CPU-Board Memory (most A3k/A4k)",$a,0
-A1200CpuMemTxt::
-	dc.b	" - Checking for CPU-Board Memory (most A1200)",$a,"    (WILL crash with A3640/A3660 and Maprom on)",$a,0
-a24BitAreaTxt::
-	dc.b	" - Checking for Memory in 24 Bit area (NON AUTOCONFIG)",$a,0
-FakeFastTxt::
-	dc.b	" - Checking for Memory in Ranger or Fakefast area",$a,0
-BPPCtxt::
-	dc.b	"   - BPPC Found, detecting in a smaller memoryarea",$a,0
-FastFoundtxt::
-	dc.b	"  - Fastmem found between: $",0
-MinusDTxt::
-	dc.b	" - $",0
-IfSoldTxt::
 	;12345678901234567890123456789012345678901234567890123456789012345678901234567890
-	dc.b	$a,$a,"IF This ROM is sold, if above 10eur+hardware cost 25% MUST be donated to",$a
-	dc.b	"an LEGITIMATE charity of some kind, like curing cancer for example... ",$a
-	dc.b	"If you paid more than 10Eur + Hardware + Shipping, please ask what charity you",$a
-	dc.b	"have supported!!!   This software is free to use. With source for VIEWING ONLY!",$a
-	dc.b	"Please report ANY issues. Testresults cannot be guaranteed at this moment",$a,$a
-	dc.b	"Go to www.diagrom.com or http://github.com/ChuckyGang/DiagROM2 for information",$a,$a,0
 
-InitSerial2::
-	dc.b	$a,$d,"Please read the readme.txt file in the download archive for instructions"
-	dc.b	$a,$d,"DiagROM is mainly for people with technical knowledge of the Amiga"
-	dc.b	$a,$d,"and might not be fully 'stright forward' for all - Delivered AS IS"
-	dc.b	$a,$d,$a,$d,"To use serial communication please hold down ANY key now",$a,$d
-	dc.b	"OR click the RIGHT mousebutton.",$a,$d,0
-EndSerial::
-	dc.b	27,"[0m",$a,$d,"No key pressed, disabling any serialcommunications.",$a,$d,0
-DotTxt::
-	dc.b	".",0
 
-IRQCIAIRQTestText::
-	dc.b	2,"Testing IRQ Levels. Press any key to start.   ESC or RMB to exit",$a,$a,0
-IRQCIAIRQTestText2::
-	dc.b	2,"Screen Flashing during test is normal, it is a sign that IRQ is executed",$a,$a,0
        
-IRQLev1Txt::
-	dc.b	"Testing IRQ Level 1: ",0
-IRQLev2Txt::
-	dc.b	"Testing IRQ Level 2: ",0
-IRQLev3Txt::
-	dc.b	"Testing IRQ Level 3: ",0
-IRQLev4Txt::
-	dc.b	"Testing IRQ Level 4: ",0
-IRQLev5Txt::
-	dc.b	"Testing IRQ Level 5: ",0
-IRQLev6Txt::
-	dc.b	"Testing IRQ Level 6: ",0
-IRQLev7Txt::
-	dc.b	"Testing IRQ Level 7 (WILL Fail unless you press a custom IRQ7 button): ",0
-IRQTestDone::
-	dc.b	$a,$a,$a,"IRQ Tests done",$a,0
 FAILED::
 	dc.b	"FAILED",0
-CANCELED::
-	dc.b	"CANCELED",0
 
-CIATestTxt::
-	dc.b	2,"CIA Tests. Check if your CIAs can time stuff. REQUIRES LEV3 IRQ!",$a,$a,0
-CIATestTxt2::
-	dc.b	2,"Press any key to start tests (aprox 2 sec/each), Press ESC for mainmenu",$a,$a,$a,0
-CIATestTxt3::
-	dc.b	2,"Flashing on screen is fully normal, indicating CIA timing. NTSC Will fail",$a,$a,0
-CIAATestAATxt::
-	dc.b	"Testing Timer A, on CIA-A (ODD) :",0
-CIAATestBATxt::
-	dc.b	"Testing Timer B, on CIA-A (ODD) :",0
-CIAATestABTxt::
-	dc.b	"Testing Timer A, on CIA-B (EVEN):",0
-CIAATestBBTxt::
-	dc.b	"Testing Timer B, on CIA-B (EVEN):",0
-CIATestATOD::
-	dc.b	"Testing CIA-A TOD (Tick/VSync)  :",0
-CIATestBTOD::
-	dc.b	"Testing CIA-B TOD (HSync)       :",0
-ButtonExit::
-	dc.b	2,"Press any button to exit",0
-CIATickSlowTxt::
-	dc.b	" - Too slow ticksignal ",0
-CIATickFastTxt::
-	dc.b	" - Too fast ticksignal ",0
-CIANoRasterTxt::
-	dc.b	2,"CIA Tests requires a working raster, Unable to test",$a,$a,0
-CIANoRasterTxt2::
-	dc.b	2,"Press any key to return to Main Menu",$a,0
 ms::
 	dc.b	"ms",0      
-VblankOverrunTXT::
-	dc.b	" - CIA Timing too slow! ",0
-VblankUnderrunTXT::
-	dc.b	" - CIA Timing too fast! ",0
 ticks::
 	dc.b	" Ticks",0
 
@@ -1208,39 +950,13 @@ KeyBoardTestCodeTxt2::
 _StatusLine::
 StatusLine::
 	dc.b	"Serial: ",1,1,1,1,1," BPS - CPU: ",1,1,1,1,1,"  - Chip: ",1,1,1,1,1,1," - kBFast: ",1,1,1,1,1,1," Base: ",0
-BpsNone::
-	dc.b	"N/A   ",0
-Bps2400::
-	dc.b	"2400  ",0
-Bps9600::
-	dc.b	"9600  ",0
-Bps19200::
-	dc.b	"19200 ",0
-Bps38400::
-	dc.b	"38400 ",0
-Bps115200::
-	dc.b	"115200",0
-BpsLoop::
-	dc.b	"LOOP  ",0
 
 MemtestDetChipTxt::
 	dc.b	2,"Checking detected chipmem",0
 MemtestExtChipTxt::
 	dc.b	2,"Checking full Chipmemarea until 2MB or Shadow-Memory is detected",0
-MemtestShadowTxt::
-	dc.b	2,"Shadowmemory detected. Scan stopped. You can ignore the last error if any!",0
-MemtestDetMBMemTxt::
-	dc.b	" Detecting A3000/4000 Motherboard memory: Detected: ",0
-MemtestDetMBMemTxt2::
-	dc.b	" Detecting CPU Card memory: Detected: ",0
-MemtestDetMBMemTxt3::
-	dc.b	" Detecting Z2 memoryarea: Detected: ",0
-MemtestDetMBMemTxtZ::
-	dc.b	" Detecting Z3 memoryarea: Detected: ",0
 MemtestExtMBMemTxt::
 	dc.b	"Scanning for memory on all fastmem-areas (no autoconfig mem will be scanned)",0
-MemtestNORAM::
-	dc.b	2,"No memory found, Press any key/mouse!",0
 MemtestManualTxt::
 	dc.b	"                              Manual memoryscan",$a,$a
 	dc.b	"Here you can enter a manual value of memoryadress to test, but please remember",$a
@@ -1263,18 +979,10 @@ CheckMemCheckAdrTxt::
 	dc.b	"Checking Address:",1,1,1,1,1,1,1,1,1,1,1,1,0
 CheckMemStepSizeTxt::
 	dc.b	"Bytes between tests: ",0
-CheckMemBitErrTxt::
-	dc.b	"|  Bit error shows max $FF errors due to space",$a,$a
-CheckMemBitErrTxt2::
-	dc.b	"            7|6|5|4|3|2|1|0| 7|6|5|4|3|2|1|0| 7|6|5|4|3|2|1|0| 7|6|5|4|3|2|1|0|",$a,0
 CheckMemBitErrsTxt::
 	dc.b	"             33222222  22221111  11111100  00000000",$a
 	dc.b	"             10987654  32109876  54321098  76543210",$a,0
-CheckMemAdrNone::
-	dc.b	"--------  --------  --------  --------",0
 
-CheckMemA3ktxt::
-	dc.b	2,"Experimental test only! hardcoded to do 2MB Chipmem and A3k/4k 16MB Fast",0
 CheckMem16bitTxt::
 	dc.b	"On 16 bit system, high 16 bit is same as low 16 bit",$a,0
 CheckMemAdrErrTxt::
@@ -1283,35 +991,16 @@ CheckMemDBitErrorsTxt::
 	dc.b	"Data Errors: ",0
 CheckMemABitErrorsTxt::
 	dc.b	$a,"ADDR Errors: ",0
-CheckMemBitErrorsTxt::
-	dc.b	"Bit errors: ",0
-	dc.b	"Byte errors:",$a,0
 CheckMemCheckedTxt::
 	dc.b	"Checked memory: ",0
 CheckMemUsableTxt::
 	dc.b	"Usable memory: ",0	
 CheckMemNonUsableTxt::
 	dc.b	"NONUsable memory: ",0
-CheckMemNewPassTxt::
-	dc.b	"Doing New pass ",0
 CheckMem24bitTxt::
 	dc.b	" - Issue with new memoryblock to test starting at: ",0
 CheckMem24bitTxt2::
 	dc.b	"Data mirrors to 24bit area, skipping block as it isn't real",0
-CheckMemScanStartTxt::
-	dc.b	"---   Scanblock starts at: ",0
-CheckMemScanEndTxt::
-	dc.b	"---   Scanblock ends at: ",0
-CheckMemTotalTxt::
-	dc.b	"-- Total errors: ",0
-CheckMemTotal2Txt::
-	dc.b	" and total addresserrors: ",0
-CheckMemTotal3Txt::
-	dc.b	" OK memory: ",0
-CheckMemBlocksizeTxt::
-	dc.b	"Blocksize: ",0
-CheckMemModeTxt::
-	dc.b	"Mode: ",0
 CheckMemFastModeTxt::
 	dc.b	"    ---   Running in Fast-Scan mode!",$a
 	dc.b	"Only one longword every 1k block is tested and no errors reported",$a
@@ -1320,14 +1009,10 @@ CheckMemFastModeTxt::
 	dc.b	"Bad block = Some bits works, most likly bad memory with biterrors",0	
 CheckMemNumErrTxt::
 	dc.b	"Number of errors:",0
-CheckMemNumErrClearTxt::
-	dc.b	"          ",0
 CheckMemCodeAreaTxt::
 	dc.b	"Codearea (Will be ignored in test): ",0
 CheckMemWorkAreaTxt::
 	dc.b	"Workarea (Will be ignored in test): ",0
-CheckMemGoodEndTxt::
-	dc.b	"Good Block ends, was between: ",0
 CheckMemGoodTxt::
 	dc.b	"Good Block start at ",0
 CheckMemEndAtTxt::
@@ -1336,8 +1021,6 @@ CheckMemSizeOfTxt::
 	dc.b	" with a size of ",0
 CheckMemBadTxt::
 	dc.b	"Bad Block start at ",0
-CheckMemBadEndTxt::
-	dc.b	"Bad Block ends, was between: ",0
 CheckMemGoodBlockTxt::
 	dc.b	"  - Doing addresserrorcheck of 'good' block before accepting it!",0
 CheckMemAdrFillTxt::
@@ -1346,8 +1029,6 @@ CheckMemAdrCheckTxt::
 	dc.b	"Checking area for same addressdata  ",0
 ;CheckMemAdrEndTxt:
 	dc.b	"Addresserror ends, was between: ",0
-CheckMemAdrErrorTxt::
-	dc.b	"Addresserrors starts at: ",0
 CheckMemDeadTxt::
 	dc.b	"Dead Block start at ",0
 CheckMemEditTxt::
@@ -1372,16 +1053,10 @@ SerialPressTxt::
 	dc.b	"Serial input",0
 OtherPressTxt::
 	dc.b	"HUH!? no idea!",0
-RamAdrTest::
-	dc.b	"- Testing detected Chipmem for addresserrors",$a,$d,0
-RamAdrFill::
-	dc.b	"   - Filling memoryarea with addressdata",$a,$d,0
 RamAdrErrTxt::
 	dc.b	"There was addresserrors. GUESSING those addressbits needs a check:",0
 RamAdrErrSkipTxt::
 	dc.b	"    Block marked as BAD!",0
-RamAdrComp::
-	dc.b	$a,$d,"   - Checking block of ram that it contains the correct addressdata",$a,$d,0
 OK::
 	dc.b	"OK",0
 SpacesTxt::
@@ -1463,12 +1138,6 @@ DSKDATRTxt::
 	dc.b	"DSKDATR  ($dff008): ",0
 JOY0DATTxt::
 	dc.b	"JOY0DAT ($dff00a): ",0
-JOY1DATTxt::
-	dc.b	"JOY1DAT ($dff00c): ",0
-CLXDATTxt::
-	dc.b	"CLXDAT   ($dff00e): ",0
-ADKCONRTxt::
-	dc.b	"ADKCONR ($dff010): ",0
 POT0DATTxt::
 	dc.b	"POT0DAT ($dff012): ",0
 POT1DATTxt::
@@ -1686,36 +1355,6 @@ NOT::
 DETECTEDTxt::
 	dc.b	" DETECTED",0
 
-StartupflagsTxt::
-	dc.b	$a,$a,"---- Setting up startupflags depending detections during startup",$a,$d,0
-StuckBootTxt::
-	dc.b	"Stuck at boot and being disabled",$a,$d,0
-SerOutDisTxt::
-	dc.b	"Serial out is disabled",$a,$d,0
-RomAdrErrTxt::
-	dc.b	"ROM Adressing errors during boot",$a,$d,0
-BitChipErrTxt::
-	dc.b	"Biterrors in chipmem during boot",$a,$d,0
-ChipAdrErrTxt::
-	dc.b	"Addressserrors in chipmem during boot",$a,$d,0
-ChipNATxt::
-	dc.b	"Not enough Chipmem during boot",$a,$d,0
-FastBootTxt::
-	dc.b	"Fastmemscanning done during boot",$a,$d,0
-FastBootFoundTxt::
-	dc.b	"Fastmem found during early init",$a,$d,0
-NoDrawDoneTxt::
-	dc.b	"No Printing on screen (NoDraw) being done",$a,$d,0
-StuckMouseTxt::
-	dc.b	"Mousebuttons Stuck",$a,$d,0
-NoMemAt400Txt::
-	dc.b	$a,"We had memory at $400 making IRQ, CPU Detection etc more reliable",$a,$d,0
-OVLErrorTxt::
-	dc.b	"OVL Error, meaning ROM is mirrored to $0 making chipmem at romsize not available there",$a,$d,0
-RevWorkorderTxt::
-	dc.b	"Reverse workorder enabled (using beginning of block instead of ending)",$a,$d,0
-StartupFlagsDoneTxt::
-	dc.b	$a,$d,"---- Startupflags done",$a,$a,0
 EVEN
 
 
