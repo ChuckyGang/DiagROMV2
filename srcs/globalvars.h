@@ -135,13 +135,11 @@ typedef struct GlobalVars
 	uint32_t	FastmemBlock;			// Number of fastmem block found
 	uint32_t	HexBinBin;
 	uint32_t	DecBinBin;
-	uint32_t	Ticks;				// Number of ticks in CIA test
 	uint32_t	Passno;			// Number of passes
 	uint32_t	PortJoy0;			// Detected directions of Joystick 0
 	uint32_t	PortJoy1;
 	uint32_t	PortJoy0OLD;
 	uint32_t	PortJoy1OLD;
-	uint32_t	RTCold;			// How RTC first longword was read
 	uint32_t	AutoConfBoards;		// how many boards are autoconfigured
 	uint32_t	AutoConfSize;			// Size of current board
 	uint32_t	Frames;			// Number of frames shown
@@ -149,7 +147,6 @@ typedef struct GlobalVars
 	uint16_t	CheckMemCancel;		// if not 0 we had to cancel test
 	uint16_t	MemDetected;			// If mem was detected
 	uint16_t	IRQLevDone;
-	uint16_t	TickFrame;			// How many frames reached when CIA test was done
 
 	uint16_t	DMACONR;
 	uint16_t	VPOSR;
@@ -189,10 +186,6 @@ typedef struct GlobalVars
 	uint16_t	P0FireOLD;
 	uint16_t	P1FireOLD;
 	uint16_t	DriveOK;			// Status of drive, 0=not ok, 1=OK
-	uint16_t	RTC1secframe;			// Number of frames in 1 sec
-	uint16_t	RTC10secframe;		// Number of frames in 10 sec
-	uint16_t	RTCsec;			// Number of seconds RTC test have been running
-	uint16_t	RTCirq;			// 0 if IRQ is off
 	uint16_t	AutoConfZ3;			// Where to config next Z3 card
 	uint16_t	BackupAutoConffZ3;
 	uint16_t	AutoConfWByte;		// "Byte" to write to autoconfigboards (word for Z3)
@@ -368,7 +361,6 @@ typedef struct GlobalVars
 	uint8_t	AudioModStatData[8];		// Audiomod status.
 	uint8_t	AudioModStatFormerData[8];	// Should follow AudioModStatData
 	uint8_t	JunkBuffer[256];		// A small crapbuffer
-	uint8_t	RTCString[14];		// Block of RTC Data
 	uint8_t	AutoConfBuffer[20];		// Autoconfigbuffer
 	uint16_t	NULL3;
 	uint8_t	b2dString[12];		// Stringbuffer for bindec

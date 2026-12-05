@@ -44,7 +44,6 @@ extern void PortTestPar(void)         __asm("PortTestPar");
 extern void PortTestSer(void)         __asm("PortTestSer");
 extern void PortTestJoystick(void)    __asm("PortTestJoystick");
 
-extern void RTCTest(void)             __asm("RTCTest");
 extern void AutoConfigDetail(void)    __asm("AutoConfigDetail");
 extern void ShowMemAddress(void)      __asm("ShowMemAddress");
 extern void RTCTestC(void)            __asm("RTCTestC");
@@ -230,34 +229,33 @@ static uint8_t portMenuKey[] = { '1','2','3','9',0 };
 // Other Test Menu  (MenuNumber 7)
 // ---------------------------------------------------------------------------
 static const char otherText[]  = "\x02Other tests\n\n";
-static const char otherMenu1[] = "1 - RTC Test (TO BE REMOVED NOT WORKING)";
+static const char otherMenu1[] = "1 - RTC Test";
 static const char otherMenu2[] = "2 - Autoconfig - Detailed";
 static const char otherMenu3[] = "3 - ShowMemAddress Content";
-static const char otherMenu4[] = "4 - New RTC Test";
 #ifdef TARGET_DEMON
-static const char otherMenuK[] = "5 - Kickstart ROM check";
+static const char otherMenuK[] = "4 - Kickstart ROM check";
 #else
-static const char otherMenuK[] = "5 - Kickstart ROM check (DeMoN only)";
+static const char otherMenuK[] = "4 - Kickstart ROM check (DeMoN only)";
 #endif
-static const char otherMenuAC1[] = "6 - Autoconfig - NEW - Detailed";
-static const char otherMenuAC2[] = "7 - Autoconfig - NEW - Automatic";
-static const char otherMenu5[] = "8 - TF360/TF1260 Diag";
+static const char otherMenuAC1[] = "5 - Autoconfig - NEW - Detailed";
+static const char otherMenuAC2[] = "6 - Autoconfig - NEW - Automatic";
+static const char otherMenu5[] = "7 - TF360/TF1260 Diag";
 static const char otherMenuKB[] = "K - Kickstart boot check (yellow screen)";
 static const char otherMenu6[] = "9 - Mainmenu";
 
 static const char *otherMenuItems[] = {
     otherText,
-    otherMenu1, otherMenu2, otherMenu3, otherMenu4, otherMenuK,
+    otherMenu1, otherMenu2, otherMenu3, otherMenuK,
     otherMenuAC1, otherMenuAC2,
     otherMenu5, otherMenuKB, otherMenu6,
     NULL
 };
 static MenuHandler otherMenuCode[] = {
-    RTCTest, AutoConfigDetail, ShowMemAddress, RTCTestC, kickCheck,
+    RTCTestC, AutoConfigDetail, ShowMemAddress, kickCheck,
     AutoConfigDetailC, AutoConfigAutoC,
     TF1260, KickBootCheckC, mainMenu
 };
-static uint8_t otherMenuKey[] = { '1','2','3','4','5','6','7','8','k','9',0 };
+static uint8_t otherMenuKey[] = { '1','2','3','4','5','6','7','k','9',0 };
 
 // ---------------------------------------------------------------------------
 // Disk Test Menu  (MenuNumber 8)

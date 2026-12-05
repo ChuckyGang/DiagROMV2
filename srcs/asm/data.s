@@ -1103,47 +1103,7 @@ DENISEIDTxt::
 	dc.b	"DENISEID ($dff07c): ",0
 HHPOSRTxt::
 	dc.b	"HHPOSR  ($dff1dc): ",0
-FiveSpacesTxt::
-	dc.b	"     ",0
-RTCByteTxt::
-	dc.b	"Raw RTC data in hex:",$a,0
-RTCBitTxt::
-	dc.b	"Raw RTC data in binary:",$a,0
-RTCRicoh::
-	dc.b	"Ricoh Chipset output:",$a,0
-RTCOKI::
-	dc.b	"OKI Chipset output:",$a,0
-RTCadjust1::
-	dc.b	"Number of frames during 1 sec RTC test    (50 = PAL, 60 = NTSC): ",$a,0
-RTCadjust10::
-	dc.b	"Number of frames during 10 sec RTC test (500 = PAL, 600 = NTSC): ",$a,0
-RTCIrq::
-	dc.b	2,"Press space/left mouse to enable IRQ Timing for RTC Adjusting",$a,0
-RTCIrq2::
-	dc.b	2,"Requires working IRQ3 Interrupt.  Both mouse to exit (or ESC)",0
        EVEN
-RTCMonth::
-	dc.b	"Jan",0
-	dc.b	"Feb",0
-	dc.b	"Mar",0
-	dc.b	"Apr",0
-	dc.b	"May",0
-	dc.b	"Jun",0
-	dc.b	"Jul",0
-	dc.b	"Aug",0
-	dc.b	"Sep",0
-	dc.b	"Oct",0
-	dc.b	"Nov",0
-	dc.b	"Dec",0
-	dc.b	"BAD",0
-RTCDay::
-	dc.b	"   Sunday",0
-	dc.b	"   Monday",0
-	dc.b	"  Tuesday",0
-	dc.b	"Wednesday",0
-	dc.b	" Thursday",0
-	dc.b	"   Friday",0
-	dc.b	" Saturday",0	
 
 ShowMemAdrTxt::
 	dc.b	2,"Constantly monitor memaddress quit with buttonpress",$a,0
