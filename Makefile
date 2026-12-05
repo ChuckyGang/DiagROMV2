@@ -100,6 +100,11 @@ ASM_SRCS = $(wildcard srcs/**/*.s)
 ASM_OBJS = $(addprefix $(OUTDIR)/,$(filter %.o,$(SRCS:.s=.o)))
 $(ASM_OBJS): $(OUTDIR)/srcs/globalvars.i
 
+# C objects must be rebuilt when the shared headers change - otherwise C and
+# asm disagree on the GlobalVars layout (asm picks up globalvars.i at once)
+C_OBJS = $(addprefix $(OUTDIR)/,$(filter %.o,$(SRCS:.c=.o)))
+$(C_OBJS): srcs/globalvars.h $(wildcard srcs/c/*.h)
+
 # quick test run
 run_a500: diagrom.rom
 	# Use 'socat pty,raw,echo=0,link=/tmp/virtual-serial-port -,raw,echo=0,crlf' to read serial
