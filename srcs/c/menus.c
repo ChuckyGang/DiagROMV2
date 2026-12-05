@@ -51,8 +51,6 @@ extern void RTCTestC(void)            __asm("RTCTestC");
 extern void TF1260(void)              __asm("TF1260");
 extern void kickCheck(void)           __asm("kickCheck");
 
-extern void GayleTest(void)           __asm("GayleTest");
-extern void GayleExp(void)            __asm("GayleExp");
 extern void floppyTestC(void);
 extern void HDDTestC(void);
 extern void CD32TestC(void);
@@ -266,20 +264,17 @@ static uint8_t otherMenuKey[] = { '1','2','3','4','5','6','7','8','k','9',0 };
 // ---------------------------------------------------------------------------
 static const char diskText[]   = "\002Disktests\n\n";
 static const char diskMenu1[]  = "1 - Floppytest";
-static const char diskMenu2[]  = "2 - Gayletest (A600/1200 etc IDE)";
-static const char diskMenu3[]  = "3 - Gary-IDE test (A4000)";
-static const char diskMenu4[]  = "4 - Harddisktest (New Experimental)";
-static const char diskMenu5[]  = "5 - CD32 CD-test (Akiko)";
-static const char diskMenu6[]  = "9 - Mainmenu";
+static const char diskMenu2[]  = "2 - Harddisktest";
+static const char diskMenu3[]  = "3 - CD32 CD-test (Akiko)";
+static const char diskMenu4[]  = "9 - Mainmenu";
 
 static const char *diskMenuItems[] = {
-    diskText, diskMenu1, diskMenu2, diskMenu3, diskMenu4, diskMenu5, diskMenu6,
-    NULL
+    diskText, diskMenu1, diskMenu2, diskMenu3, diskMenu4, NULL
 };
 static MenuHandler diskMenuCode[] = {
-    floppyTestC, GayleTest, GayleExp, HDDTestC, CD32TestC, mainMenu
+    floppyTestC, HDDTestC, CD32TestC, mainMenu
 };
-static uint8_t diskMenuKey[] = { '1','2','3','4','5','9',0 };
+static uint8_t diskMenuKey[] = { '1','2','3','9',0 };
 
 // ---------------------------------------------------------------------------
 // Top-level tables indexed by MenuNumber

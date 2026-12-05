@@ -8094,7 +8094,7 @@ int isGayleMachine(void)
 void crap()
 {
     initScreen();
-    print("\002Floppytest (New Experimental)\n\n",CYAN);
+    print("\002Floppytest\n\n",CYAN);
        print("This test will run much better with working CIA Timer.\nIs CIA Timers tested ok: ",CYAN);
        if(globals->ODDCIATIMEROK==1)
        {

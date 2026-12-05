@@ -51,7 +51,6 @@ typedef struct GlobalVars
 	uint32_t	MemArenaUsedChip;	// Same, for Chip RAM
 	void*		GfxTestBpl[8];		// Pointers to bitplanes for gfxtest
 	void*		trackbuff;			// Pointer to trackbuffer
-	void*		DiskBuffer;			// Pointer to diskbuffer
 	void*		ShowMemAdr;			// Address to show at shomemaddr
 	void*		AutoConfAddr;			// Address to config board to
 	void*		AutoConfFrom;
@@ -142,7 +141,6 @@ typedef struct GlobalVars
 	uint32_t	PortJoy1;
 	uint32_t	PortJoy0OLD;
 	uint32_t	PortJoy1OLD;
-	uint32_t	GayleData;			// Data from Gayletest
 	uint32_t	RTCold;			// How RTC first longword was read
 	uint32_t	AutoConfBoards;		// how many boards are autoconfigured
 	uint32_t	AutoConfSize;			// Size of current board

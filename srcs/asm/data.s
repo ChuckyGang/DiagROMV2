@@ -353,63 +353,12 @@ Side::
 	dc.b	"Side: ",0
 Motor::
 	dc.b	"Motor: ",0
-RDY::
-	dc.b	"Ready: ",0
 UPPER::
 	dc.b	"Upper",0
 LOWER::
 	dc.b	"Lower",0
 ColonTxt::
 	dc.b	" : ",0
-GayleCheckMirrorTxt::
-	dc.b	"Gayle test (built-in IDE Controller check)",$a,$d,$a,$d
-	dc.b	"Checking for a chipset mirror: ",0
-IDEInterruptCheck::
-	dc.b	"    Checking if we have a pending IDE Interrupt.",$a,$d,0
-IDEInterruptDetected::
-	dc.b	"    IDE Interrupt Detected",$a,$d,0
-IDEInterruptCleared::
-	dc.b	"    IDE Interrupt Cleared at the drive",$a,$d,0
-IDEInterruptChangedReading::
-	dc.b	"    Reading Gayle IntChanged: ",0
-IDEInterruptStatusReading::
-	dc.b	"   Reading Gayle IntStatus: ",0
-GayleMirrorTxt::
-	dc.b	"Mirror Detected",$a,$d,0
-GayleNoMirrorTxt::
-	dc.b	"Mirror Not Detected",$a,$d,0
-A600Txt::
-	dc.b	" - A600 Gayle",0
-A1200Txt::
-	dc.b	" - A1200 Gayle",0
-UnknownTxt::
-	dc.b	" - Unknown Gayle",0
-NoDiskTxt::
-	dc.b	$a,$d,$a,$d,"No disk found",$a,$d,0
-NoGayleTxt::
-	dc.b	$a,$d,$a,$d,"No Gayle detected",$a,$d,0
-GayleIDETxt::
-	dc.b	"IDE Interface found (Running IDE Tests)",$a,$d,0
-GayleNoIDETxt::
-	dc.b	"NO IDE Interface found",$a,$d,0
-GayleVerTxt::
-	dc.b	"Reading Gayleversion: ",0
-GayleRDYTxt::
-	dc.b	"    Waiting for Drive RDY (Mask 0xc1): ",0
-GayleIDERead::
-	dc.b	"    Reading data from drive: ",0
-IDESurfacesTxt::
-	dc.b	"Surfaces: ",0
-IDESectorsTxt::
-	dc.b	" Sectors: ",0
-IDECylindersTxt::
-	dc.b	" Cylinders: ",0
-IDEBlkSize::
-	dc.b	" Blocksize: ",0
-IDEUnitTxt::
-	dc.b	"Unitname: ",0
-TryTxt::
-	dc.b	" Try: ",0
 _diagRomCheckadrtxt::
 		dc.b $a,$d,$a,$d,"Checking addressdata of ROM-Space",$a,$d,0
 _dottxt::
@@ -869,8 +818,6 @@ _YES::
 NO::
 _NO::
 	dc.b	"NO ",0
-REVTxt::
-	dc.b	" Rev: ",0
 NOTCHECKED::
 	dc.b	"NOT CHECKED",0
 DividerTxt::
