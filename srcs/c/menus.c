@@ -43,6 +43,7 @@ extern void gfxCAgaHigh(void)         __asm("gfxCAgaHigh");
 extern void PortTestPar(void)         __asm("PortTestPar");
 extern void PortTestSer(void)         __asm("PortTestSer");
 extern void PortTestJoystick(void)    __asm("PortTestJoystick");
+extern void JoyTestC(void)            __asm("JoyTestC");
 
 extern void AutoConfigDetail(void)    __asm("AutoConfigDetail");
 extern void ShowMemAddress(void)      __asm("ShowMemAddress");
@@ -215,15 +216,16 @@ static const char portText[]   = "\x02Porttests\n\n";
 static const char portMenu1[]  = "1 - Parallel Port";
 static const char portMenu2[]  = "2 - Serial Port";
 static const char portMenu3[]  = "3 - Joystick/Mouse Ports";
-static const char portMenu4[]  = "9 - Mainmenu";
+static const char portMenu4[]  = "4 - Joystick/Mouse ports (New C Version)";
+static const char portMenu5[]  = "9 - Mainmenu";
 
 static const char *portMenuItems[] = {
-    portText, portMenu1, portMenu2, portMenu3, portMenu4, NULL
+    portText, portMenu1, portMenu2, portMenu3, portMenu4, portMenu5, NULL
 };
 static MenuHandler portMenuCode[] = {
-    PortTestPar, PortTestSer, PortTestJoystick, mainMenu
+    PortTestPar, PortTestSer, PortTestJoystick, JoyTestC, mainMenu
 };
-static uint8_t portMenuKey[] = { '1','2','3','9',0 };
+static uint8_t portMenuKey[] = { '1','2','3','4','9',0 };
 
 // ---------------------------------------------------------------------------
 // Other Test Menu  (MenuNumber 7)

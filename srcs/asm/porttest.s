@@ -5,6 +5,7 @@
        xdef   PortTestPar
        xdef   PortTestSer
        xdef   PortTestJoystick
+       xdef   JoyTestC
        xref   _SerText
 	xref	_initScreen
 	xref	_mainLoop
@@ -16,6 +17,12 @@ PortTestMenu:
 	move.w	#6,MenuNumber(a6)
 	move.b	#1,PrintMenuFlag(a6)
 	jmp	_mainLoop
+
+JoyTestC:					; Porttests 4: Joystick/Mouse test, C version (srcs/c/ports.c)
+	PUSH
+	jsr	_joyTestC
+	POP
+	bra	PortTestMenu
 
 
 PortTestPar:
