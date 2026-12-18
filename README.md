@@ -31,6 +31,42 @@ No lawyers, no legalese - just common sense and respect. if you need to twist wo
 
 Instruction how to build this will come later.  All done in Linux/Mac OS.  even if windows is technically possible.
 
+
+## Debugging in VS Code (F5) - Linux
+
+Release ROMs are ALWAYS built with the normal `make`. The debug build below is only for
+debugging. It is a separate build (`Makefile.bartman`, output in `build_bartman/`) and it
+contains extra glue code that the release ROM does not have.
+
+Needed:
+- Bartman's VS Code extension "Amiga C/C++ Compile, Debug & Profile" (bartmanabyss.amiga-debug).
+  Its compiler, gdb and patched fs-uae are used. The path is set for version 1.8.2.
+  For another version or location, set BARTDIR (see Makefile.bartman and tools/run-emu.sh).
+- Microsoft's "C/C++" extension (ms-vscode.cpptools). This one does the actual debugging.
+
+Setup, once:
+- DISABLE Bartman's extension for this workspace only: Extensions -> "Amiga C/C++ Compile,
+  Debug & Profile" -> gear -> "Disable (Workspace)". It checks all .s files as GNU assembler
+  and DiagROM is vasm, so you get loads of false errors and VS Code refuses to start debugging.
+  The files it installed are still used, it just must not run in this workspace.
+- Run and Debug (Ctrl+Shift+D): pick a "Debug DiagROM ..." entry in the dropdown.
+  VS Code remembers it.
+    "A1200 68030 fast" - fastest startup, NOT cycle exact
+    "A500" / "A1200"   - cycle exact, slow startup
+
+Use:
+- Set breakpoints by clicking left of the line numbers (C or asm), press F5.
+  It builds the debug ROM, starts fs-uae and runs to the first breakpoint.
+- To debug the very first startup code: set a breakpoint at the first instruction in
+  srcs/asm/earlystart.s.
+- You can NOT change variables or registers from the debugger (the emulator does not support it).
+- Command line: `make -f Makefile.bartman run`, then connect m68k-amiga-elf-gdb to localhost:2345.
+
+When adding a C function with register parameters, write REG("d0") instead of __asm("d0")
+and add STK(name) to its prototype in generic.h (ASMFN(name) if the function is written in asm).
+See srcs/c/regs.h. If you forget, the debug build stops with an error. The release build does
+not care.
+
 BIG Thank you to Stephen Leary, Erik Hemming and Fredrik Bergström for help.
 
 This is my FIRST C project, I am still learning.  be kind....
