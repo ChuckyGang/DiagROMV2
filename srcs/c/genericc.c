@@ -3,8 +3,8 @@
 #include "globalvars.h"
 
 void readSerial();
-void print(char *string __asm("a0"), uint8_t color __asm("d1"));
-char *binHex(uint32_t value __asm("d0"));
+void print(char *string REG("a0"), uint8_t color REG("d1"));
+char *binHex(uint32_t value REG("d0"));
 
 // Forward declarations for input subsystem
 void waitShort(void);
@@ -29,7 +29,7 @@ void clearScreen()              // Clears the screen
     setPos(0,0);
 }
 
-void setPos(uint32_t xPos __asm("d0"), uint32_t yPos __asm("d1"))
+void setPos(uint32_t xPos REG("d0"), uint32_t yPos REG("d1"))
 {
     BYTE(globals->Xpos) = xPos;
     BYTE(globals->Ypos) = yPos;
@@ -104,7 +104,7 @@ void romChecksum()
     }
 }
 
-void print(char *string __asm("a0"), uint8_t color __asm("d1"))                  // Prints a string on screen
+void print(char *string REG("a0"), uint8_t color REG("d1"))                  // Prints a string on screen
 {
     if(*string == 2)                                     // If first byte is 2, center the string
     {
@@ -132,7 +132,7 @@ void print(char *string __asm("a0"), uint8_t color __asm("d1"))                 
     }
 }
 
-void printChar(char character __asm("d0"), uint8_t color __asm("d1"))            // Prints a char on screen, handles X, Y position, scrolling etc.
+void printChar(char character REG("d0"), uint8_t color REG("d1"))            // Prints a char on screen, handles X, Y position, scrolling etc.
 {
     uint8_t invCol=0;
     if(character==0xd)
@@ -207,7 +207,7 @@ void printCharNewLine()
 
 // Convert a 32-bit value to hex string with leading "$"
 // Output: pointer to string stored in globals->binhexoutput
-char *binHex(uint32_t value __asm("d0"))
+char *binHex(uint32_t value REG("d0"))
 {
     static const char hextab[] = "0123456789ABCDEF";
     char *buf = (char *)globals->binhexoutput;
@@ -221,7 +221,7 @@ char *binHex(uint32_t value __asm("d0"))
     return buf;
 }
 
-char *binHexByte(uint32_t value __asm("d0"))
+char *binHexByte(uint32_t value REG("d0"))
 {
     static const char hextab[] = "0123456789ABCDEF";
     char *buf = (char *)globals->binhexoutput;
@@ -231,7 +231,7 @@ char *binHexByte(uint32_t value __asm("d0"))
     return &buf[7];
 }
 
-char *binHexWord(uint32_t value __asm("d0"))
+char *binHexWord(uint32_t value REG("d0"))
 {
     static const char hextab[] = "0123456789ABCDEF";
     char *buf = (char *)globals->binhexoutput;
@@ -244,7 +244,7 @@ char *binHexWord(uint32_t value __asm("d0"))
     return &buf[4];
 }
 
-char *binString(uint32_t value __asm("d0"))
+char *binString(uint32_t value REG("d0"))
 {
     char *buf = (char *)globals->binstringoutput;
     for(int i = 31; i >= 0; i--)
@@ -330,7 +330,7 @@ uint32_t decBin(char *string)
     return result;
 }
 
-void sendSerial(char *string __asm("a0"))
+void sendSerial(char *string REG("a0"))
 {
     while(*string)
     {
@@ -573,7 +573,7 @@ void debugScreen(void)
     print(BuiltdateTxt, GREEN);
 }
 
-void errorScreenC(char *errorTitle __asm("a0"))
+void errorScreenC(char *errorTitle REG("a0"))
 {
     clearScreen();
     print(errorTitle, RED);
@@ -673,7 +673,7 @@ static const uint8_t EnglishKeyShifted_C[] = {
     0            /* 0x5F Help shifted */
 };
 
-void convertKey(uint8_t keycode __asm("d0"), uint8_t *keymap __asm("a0"), uint8_t *keymapShifted __asm("a1"))
+void convertKey(uint8_t keycode REG("d0"), uint8_t *keymap REG("a0"), uint8_t *keymapShifted REG("a1"))
 {
     uint8_t unshifted = keymap[keycode];
     globals->keypressed[0] = unshifted;
@@ -834,7 +834,7 @@ static uint8_t hexNibble(uint8_t c)
     return c - 0x30;
 }
 
-uint8_t getHex(uint8_t c __asm("d0"))
+uint8_t getHex(uint8_t c REG("d0"))
 {
     if (c >= '0' && c <= '9') return c;
     c &= ~0x20u;                    // bclr #5 — make uppercase
@@ -846,7 +846,7 @@ uint8_t getHex(uint8_t c __asm("d0"))
     return 0;
 }
 
-uint8_t getDec(uint8_t c __asm("d0"))
+uint8_t getDec(uint8_t c REG("d0"))
 {
     if (c >= '0' && c <= '9') return c;
     if (c == 8) return c;           // backspace
@@ -856,7 +856,7 @@ uint8_t getDec(uint8_t c __asm("d0"))
     return 0;
 }
 
-uint32_t strLen(char *str __asm("a0"))
+uint32_t strLen(char *str REG("a0"))
 {
     uint32_t len = 0;
     uint8_t c;
@@ -886,7 +886,7 @@ void devPrint(void)
     setPos(0, 0);
 }
 
-uint8_t hexByteToBin(char *str __asm("a0"))
+uint8_t hexByteToBin(char *str REG("a0"))
 {
     uint8_t hi = hexNibble((uint8_t)str[0]);
     uint8_t lo = hexNibble((uint8_t)str[1]);
@@ -936,12 +936,12 @@ void waitReleased(void)
     globals->STUCKP2MMB = globals->P2MMB;
 }
 
-uint8_t makePrintable(uint8_t c __asm("d0"))
+uint8_t makePrintable(uint8_t c REG("d0"))
 {
     return (c <= ' ') ? ' ' : c;
 }
 
-char *binStringByte(uint8_t val __asm("d0"))
+char *binStringByte(uint8_t val REG("d0"))
 {
     char *out = (char *)globals->binstringoutput;
     for (int bit = 7; bit >= 0; bit--)
@@ -951,19 +951,19 @@ char *binStringByte(uint8_t val __asm("d0"))
 }
 
 
-void copyMem(void *src __asm("a0"), uint32_t count __asm("d0"), void *dst __asm("a1"))
+void copyMem(void *src REG("a0"), uint32_t count REG("d0"), void *dst REG("a1"))
 {
     memcpy(dst, src, count);
 }
 
-int32_t toKB(int32_t val __asm("d0"))
+int32_t toKB(int32_t val REG("d0"))
 {
     return val >> 10;
 }
 
 
 
-uint32_t getChip(uint32_t size __asm("d0"))
+uint32_t getChip(uint32_t size REG("d0"))
 {
     globals->GetChipAddr = 0;
     if (globals->TotalChip == 0)
@@ -992,7 +992,7 @@ uint32_t getChip(uint32_t size __asm("d0"))
 // (MemArenaUsedFast/MemArenaUsedChip), so a single arena mixing both — an
 // early request fitting in Fast RAM, a later one falling back to Chip —
 // still tracks each region's usage correctly instead of conflating them.
-void *getMemory(uint32_t size __asm("d0"))
+void *getMemory(uint32_t size REG("d0"))
 {
     uint32_t fastStart = (uint32_t)globals->FastStart;
     uint32_t fastEnd   = (uint32_t)globals->FastEnd;
@@ -1027,7 +1027,7 @@ void *getMemory(uint32_t size __asm("d0"))
     return globals->MemAdr;
 }
 
-void deleteLine(uint8_t line __asm("d0"))
+void deleteLine(uint8_t line REG("d0"))
 {
     static const char dellineStr[] = {27, '[', '1', 'M', 0};
     uint8_t savedX = BYTE(globals->Xpos);
@@ -1061,7 +1061,7 @@ void deleteLine(uint8_t line __asm("d0"))
     setPos(savedX, savedY);
 }
 
-void runCode(void *routine __asm("a0"), uint32_t length __asm("d0"))
+void runCode(void *routine REG("a0"), uint32_t length REG("d0"))
 {
     // RAM execution disabled in original asm ("kuk. disable rum!!")
     // Always execute directly from the given location (RunCodeInRom path)
@@ -1079,7 +1079,7 @@ static void inputPutCursor(char *buf, uint8_t pos)
     setPos(bx + pos, by);
 }
 
-int32_t inputHexNum(void *defaultAddr __asm("a0"))
+int32_t inputHexNum(void *defaultAddr REG("a0"))
 {
     globals->CheckMemManualX = BYTE(globals->Xpos);
     globals->CheckMemManualY = BYTE(globals->Ypos);
@@ -1160,7 +1160,7 @@ int32_t inputHexNum(void *defaultAddr __asm("a0"))
     }
 }
 
-int32_t inputDecNum(uint32_t defaultVal __asm("a0"))
+int32_t inputDecNum(uint32_t defaultVal REG("a0"))
 {
     globals->CheckMemManualX = BYTE(globals->Xpos);
     globals->CheckMemManualY = BYTE(globals->Ypos);

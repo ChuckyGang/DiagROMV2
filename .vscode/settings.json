@@ -1,6 +1,6 @@
 {
     "editor.rulers": [],
-    "editor.glyphMargin": false,
+    "editor.glyphMargin": true,
     "[m68k]": {
         "editor.rulers": []
     },

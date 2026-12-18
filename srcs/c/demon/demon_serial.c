@@ -73,7 +73,7 @@ static inline bool usb_rx_available(void)
  * Matches the same flag used by usb_putc in demon_boot.s ($BBFFE0). */
 #define USB_STICKY_FLAG (*(volatile uint8_t *)0xBBFFE0)
 
-void rs232_out(char character __asm("d0"))
+void rs232_out(char character REG("d0"))
 {
     /* Diagrom uses globals->NoSerial to disable serial entirely.  Honour it. */
     if (globals->NoSerial == 1)

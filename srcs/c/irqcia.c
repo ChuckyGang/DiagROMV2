@@ -10,7 +10,7 @@
 // ALSO! I need to learn to comment WAY better!!! so learning BE GENTLE! :-D
 
 
-static void setSR(uint16_t sr __asm("d0"))
+static void setSR(uint16_t sr REG("d0"))
 {
        asm volatile (
               "move	%0,sr\n"

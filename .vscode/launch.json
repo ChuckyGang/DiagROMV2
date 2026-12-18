@@ -2,6 +2,69 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "Debug DiagROM A1200 68030 fast (Bartman build, fs-uae)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build_bartman/diagrom.elf",
+            "cwd": "${workspaceFolder}",
+            "MIMode": "gdb",
+            "miDebuggerPath": "${env:HOME}/.vscode/extensions/bartmanabyss.amiga-debug-1.8.2/bin/linux/opt/bin/m68k-amiga-elf-gdb",
+            "miDebuggerServerAddress": "localhost:2345",
+            "stopAtConnect": false,
+            "preLaunchTask": "run emulator A1200 68030",
+            "postDebugTask": "stop emulator",
+            "setupCommands": [
+                {
+                    "text": "set pagination off"
+                },
+                {
+                    "text": "set confirm off"
+                }
+            ]
+        },
+        {
+            "name": "Debug DiagROM A500 (Bartman build, fs-uae)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build_bartman/diagrom.elf",
+            "cwd": "${workspaceFolder}",
+            "MIMode": "gdb",
+            "miDebuggerPath": "${env:HOME}/.vscode/extensions/bartmanabyss.amiga-debug-1.8.2/bin/linux/opt/bin/m68k-amiga-elf-gdb",
+            "miDebuggerServerAddress": "localhost:2345",
+            "stopAtConnect": false,
+            "preLaunchTask": "run emulator A500",
+            "postDebugTask": "stop emulator",
+            "setupCommands": [
+                {
+                    "text": "set pagination off"
+                },
+                {
+                    "text": "set confirm off"
+                }
+            ]
+        },
+        {
+            "name": "Debug DiagROM A1200 (Bartman build, fs-uae)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build_bartman/diagrom.elf",
+            "cwd": "${workspaceFolder}",
+            "MIMode": "gdb",
+            "miDebuggerPath": "${env:HOME}/.vscode/extensions/bartmanabyss.amiga-debug-1.8.2/bin/linux/opt/bin/m68k-amiga-elf-gdb",
+            "miDebuggerServerAddress": "localhost:2345",
+            "stopAtConnect": false,
+            "preLaunchTask": "run emulator A1200",
+            "postDebugTask": "stop emulator",
+            "setupCommands": [
+                {
+                    "text": "set pagination off"
+                },
+                {
+                    "text": "set confirm off"
+                }
+            ]
+        },
+        {
             "command": "make",
             "name": "Build",
             "request": "launch",

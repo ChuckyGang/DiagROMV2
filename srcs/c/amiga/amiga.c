@@ -91,7 +91,7 @@ void getHWReg(void)
 // function body's own codegen changes, not how callers (including asm
 // code) pass arguments in.
 __attribute__((optimize("O2")))
-void putChar(char character __asm("d0"), uint8_t color __asm("d1"), uint8_t xPos __asm("d2"), uint8_t yPos __asm("d3"))
+void putChar(char character REG("d0"), uint8_t color REG("d1"), uint8_t xPos REG("d2"), uint8_t yPos REG("d3"))
 {
     extern const uint8_t RomFont[];
     uint8_t xormask = 0;
@@ -204,7 +204,7 @@ void initSerial(void)
 #endif
 
 #ifndef TARGET_DEMON
-void rs232_out(char character __asm("d0"))
+void rs232_out(char character REG("d0"))
 {
     if (globals->SerialSpeed == 0 || globals->SerialSpeed == 5 || globals->NoSerial == 1)
         return;
@@ -521,9 +521,9 @@ uint32_t getMouseData(void)
     return d4;
 }
 
-int32_t random(int32_t d0 __asm("d0"), int32_t d1 __asm("d1"), int32_t d2 __asm("d2"),
-               int32_t d3 __asm("d3"), int32_t d4 __asm("d4"), int32_t d5 __asm("d5"),
-               int32_t d6 __asm("d6"), int32_t d7 __asm("d7"))
+int32_t random(int32_t d0 REG("d0"), int32_t d1 REG("d1"), int32_t d2 REG("d2"),
+               int32_t d3 REG("d3"), int32_t d4 REG("d4"), int32_t d5 REG("d5"),
+               int32_t d6 REG("d6"), int32_t d7 REG("d7"))
 {
     uint32_t u = (uint32_t)d0;
     u += (uint32_t)d3;

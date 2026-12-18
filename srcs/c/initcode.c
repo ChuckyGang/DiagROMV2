@@ -49,10 +49,10 @@ typedef struct {
 } DetectResult;
 
 // asm wrappers in new initcode.s
-extern void callDetectMemory(uint32_t randVal  __asm("d0"),
-                             void *scanStart   __asm("a1"),
-                             void *scanEnd     __asm("a2"),
-                             DetectResult *out __asm("a4"));
+extern void callDetectMemory(uint32_t randVal  REG("d0"),
+                             void *scanStart   REG("a1"),
+                             void *scanEnd     REG("a2"),
+                             DetectResult *out REG("a4")) ASMFN(callDetectMemory);
 extern void callDetectCPU(void);
 
 // C function accessed via asm wrapper RealLoopbacktest in new initcode.s
@@ -245,7 +245,7 @@ static void detFastMem(uint32_t randVal)
 // Exported functions
 // ---------------------------------------------------------------------------
 
-int realLoopbackTest(char testChar __asm("d0"))
+int realLoopbackTest(char testChar REG("d0"))
 {
     // Serial port setup
     *(volatile uint16_t *)0xdff09a = 0x4000;   // INTENA: disable all

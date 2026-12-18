@@ -1862,12 +1862,12 @@ __interrupt void ScsiPortsIRQ(VARS)
     custom->intreq = SCSI_PORTS_BIT;
 }
 
-static inline void a3k_set_sr(uint16_t sr __asm("d0"))
+static inline void a3k_set_sr(uint16_t sr REG("d0"))
 {
     asm volatile ("move %0,sr\n" : : "d" (sr) : "cc");
 }
 
-// Plain pointer parameter (not VARS/__asm("a6")) — this is called only from
+// Plain pointer parameter (not VARS/REG("a6")) — this is called only from
 // other C code in this file (scanA3000SCSI, itself a (void)-signature
 // function reached through the shared HddController table), so it just needs
 // the ambient a6 value read into a normal local and passed through normally.

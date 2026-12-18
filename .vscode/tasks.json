@@ -1,8 +1,119 @@
 {
     "version": "2.0.0",
-    "tasks": [{
-        "label": "build",
-        "command": "make",
-        "type": "shell"
-    }]
+    "tasks": [
+        {
+            "label": "build",
+            "command": "make",
+            "type": "shell"
+        },
+        {
+            "label": "bartman build",
+            "type": "shell",
+            "command": "make -f Makefile.bartman",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "run emulator A500",
+            "type": "shell",
+            "command": "${workspaceFolder}/tools/run-emu.sh",
+            "args": [
+                "${workspaceFolder}/build_bartman/diagrom.rom",
+                "A500"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "bartman build",
+            "isBackground": true,
+            "presentation": {
+                "reveal": "silent",
+                "panel": "dedicated"
+            },
+            "problemMatcher": {
+                "owner": "fs-uae",
+                "pattern": {
+                    "regexp": "EMULATOR FAILED (.*)$",
+                    "message": 1
+                },
+                "background": {
+                    "activeBegins": false,
+                    "beginsPattern": "EMULATOR STARTING",
+                    "endsPattern": "EMULATOR (READY|FAILED)"
+                }
+            }
+        },
+        {
+            "label": "run emulator A1200",
+            "type": "shell",
+            "command": "${workspaceFolder}/tools/run-emu.sh",
+            "args": [
+                "${workspaceFolder}/build_bartman/diagrom.rom",
+                "A1200"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "bartman build",
+            "isBackground": true,
+            "presentation": {
+                "reveal": "silent",
+                "panel": "dedicated"
+            },
+            "problemMatcher": {
+                "owner": "fs-uae",
+                "pattern": {
+                    "regexp": "EMULATOR FAILED (.*)$",
+                    "message": 1
+                },
+                "background": {
+                    "activeBegins": false,
+                    "beginsPattern": "EMULATOR STARTING",
+                    "endsPattern": "EMULATOR (READY|FAILED)"
+                }
+            }
+        },
+        {
+            "label": "run emulator A1200 68030",
+            "type": "shell",
+            "command": "${workspaceFolder}/tools/run-emu.sh",
+            "args": [
+                "${workspaceFolder}/build_bartman/diagrom.rom",
+                "A1200",
+                "68030"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "bartman build",
+            "isBackground": true,
+            "presentation": {
+                "reveal": "silent",
+                "panel": "dedicated"
+            },
+            "problemMatcher": {
+                "owner": "fs-uae",
+                "pattern": {
+                    "regexp": "EMULATOR FAILED (.*)$",
+                    "message": 1
+                },
+                "background": {
+                    "activeBegins": false,
+                    "beginsPattern": "EMULATOR STARTING",
+                    "endsPattern": "EMULATOR (READY|FAILED)"
+                }
+            }
+        },
+        {
+            "label": "stop emulator",
+            "type": "shell",
+            "command": "pkill -9 -f 'kickstart_file=${workspaceFolder}/build_bartman/diagrom.rom' || true",
+            "presentation": {
+                "reveal": "never"
+            },
+            "problemMatcher": []
+        }
+    ]
 }

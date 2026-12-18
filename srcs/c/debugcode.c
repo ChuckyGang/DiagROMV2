@@ -188,7 +188,7 @@ __interrupt void DebugPortsIRQ(VARS)
     custom->intreq = SCSI_PORTS_BIT;
 }
 
-static inline void debug_set_sr(uint16_t sr __asm("d0"))
+static inline void debug_set_sr(uint16_t sr REG("d0"))
 {
     asm volatile ("move %0,sr\n" : : "d" (sr) : "cc");
 }

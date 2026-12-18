@@ -1,0 +1,94 @@
+# DiagROM DEBUG build with Bartman's toolchain (the amiga-debug VS Code extension),
+# for source-level debugging in VS Code (F5). NOT for releases: the release ROM
+# is still built by the normal Makefile (Bebbo), which contains no glue code.
+#
+#   make -f Makefile.bartman          -> build_bartman/diagrom.elf (symbols)
+#                                        build_bartman/diagrom.rom (512KB)
+#   make -f Makefile.bartman run      -> fs-uae + gdb server on :2345 (VS Code attaches)
+#   make -f Makefile.bartman clean
+#
+# Differences from the normal build (see srcs/c/regs.h):
+#   - Bartman m68k-amiga-elf-gcc 15 + vasm -Felf, linked as ELF (srcs/link_bartman.ld)
+#   - -DBARTMAN: REG()/STK()/ASMFN() give stack args; tools/gen_glue.py
+#     generates the register<->stack glue (build_bartman/glue.s)
+#   - -g / -dwarf: full debug info, which never counts against the ROM size
+
+OUTDIR  := build_bartman
+BARTDIR ?= $(HOME)/.vscode/extensions/bartmanabyss.amiga-debug-1.8.2/bin/linux
+CC      := $(BARTDIR)/opt/bin/m68k-amiga-elf-gcc
+AS      := $(BARTDIR)/vasmm68k_mot
+NDK_INC := ./ndk/Include_H
+
+DEBUGCODE ?= 0
+CFLAGS  := -DBARTMAN -DDEBUG=2 -DROM_BASE=0xF80000 -DDEBUGCODE_BUILD=$(DEBUGCODE) \
+           -mcpu=68000 -O0 -g -std=gnu11 -fleading-underscore -ffreestanding \
+           -ffixed-a6 -fomit-frame-pointer -Wa,--register-prefix-optional \
+           -Wno-error=implicit-function-declaration -Wno-error=return-mismatch \
+           -Wno-error=int-conversion -Wno-error=incompatible-pointer-types \
+           -I$(NDK_INC) -I. -Isrcs
+ASOPTS  := -DDEBUG=0 -quiet -m68000 -no-opt -Felf -dwarf=3 -I. -I$(OUTDIR)/srcs -Isrcs/asm/amiga
+LDFLAGS := -nostartfiles -nostdlib -T srcs/link_bartman.ld -Wl,-Map,$(OUTDIR)/diagrom.map
+
+# Same source list as the normal Makefile
+SRCS = $(wildcard srcs/**/*.c) $(wildcard srcs/c/amiga/*.c) $(wildcard srcs/**/*.s)
+OBJS  = $(addprefix $(OUTDIR)/,$(filter %.o,$(SRCS:.c=.o)))
+OBJS += $(addprefix $(OUTDIR)/,$(filter %.o,$(SRCS:.s=.o)))
+OBJS += $(OUTDIR)/bartman/topazfont.o $(OUTDIR)/bartman/math_support.o $(OUTDIR)/glue.o
+
+GLUE_HEADERS := srcs/c/generic.h srcs/c/initcode.c
+
+DIRS := $(OUTDIR) $(OUTDIR)/srcs $(patsubst %/,%,$(dir $(OBJS)))
+$(foreach dir,$(DIRS),$(shell mkdir -p $(dir)))
+$(shell date +"%Y-%m-%d" > $(OUTDIR)/srcs/builddate.i)
+
+all: $(OUTDIR)/diagrom.rom
+
+$(OUTDIR)/diagrom.rom: $(OUTDIR)/diagrom.elf $(OUTDIR)/checksum
+	python3 tools/elf2bin.py $< $(OUTDIR)/diagrom_nosum.bin
+	python3 tools/fixbin.py $(OUTDIR)/diagrom_nosum.bin
+	$(OUTDIR)/checksum $(OUTDIR)/diagrom_nosum.bin $@
+	@SIZE=$$(wc -c < $@); [ $$SIZE -eq 524288 ] || { echo "ERROR: ROM size $$SIZE"; exit 1; }
+	@echo "Bartman debug ROM OK: $@ (symbols: $(OUTDIR)/diagrom.elf)"
+
+$(OUTDIR)/diagrom.elf: $(OBJS) srcs/link_bartman.ld
+	$(CC) $(LDFLAGS) $(OBJS) -o $@
+
+$(OUTDIR)/glue.s: $(GLUE_HEADERS) tools/gen_glue.py $(filter %.c,$(SRCS))
+	python3 tools/gen_glue.py $@ $(GLUE_HEADERS) --check $(filter %.c,$(SRCS))
+
+$(OUTDIR)/glue.o: $(OUTDIR)/glue.s
+	$(AS) $(ASOPTS) $< -o $@
+
+$(OUTDIR)/bartman/math_support.o: bartman/math_support.S
+	$(CC) -mcpu=68000 -Wa,--register-prefix-optional -c $< -o $@
+
+$(OUTDIR)/bartman/topazfont.o: bartman/topazfont.s data/TopazFont.bin
+	$(AS) $(ASOPTS) $< -o $@
+
+$(OUTDIR)/%.o: %.s
+	$(AS) $(ASOPTS) $< -o $@
+
+$(OUTDIR)/%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OUTDIR)/%.i: %.h
+	python3 tools/h2i.py $< -o $@ -- -I libc
+
+$(OUTDIR)/checksum: tools/checksum.c
+	gcc $< -o $@
+
+$(OBJS): Makefile.bartman
+ASM_OBJS = $(addprefix $(OUTDIR)/,$(filter %.o,$(SRCS:.s=.o)))
+$(ASM_OBJS): $(OUTDIR)/srcs/globalvars.i
+C_OBJS = $(addprefix $(OUTDIR)/,$(filter %.o,$(SRCS:.c=.o)))
+$(C_OBJS): srcs/globalvars.h $(wildcard srcs/c/*.h)
+
+# Emulator with gdb server on :2345 for VS Code (one gdb connection per run)
+MODEL ?= A500
+run: $(OUTDIR)/diagrom.rom
+	tools/run-emu.sh $(OUTDIR)/diagrom.rom $(MODEL)
+
+clean:
+	rm -rf $(OUTDIR)
+
+.PHONY: all run clean

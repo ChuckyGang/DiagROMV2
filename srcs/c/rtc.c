@@ -4,7 +4,7 @@
 #include "c/rtc.i"
 int measureRTCSecond(void);
 
-static void setSR(uint16_t sr __asm("d0"))
+static void setSR(uint16_t sr REG("d0"))
 {
        asm volatile (
               "move	%0,sr\n"
